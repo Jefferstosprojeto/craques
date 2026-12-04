@@ -166,7 +166,7 @@ footer{max-width:1200px;margin:10px auto 30px;padding:0 16px;color:var(--muted);
 <footer>Os vídeos são publicações públicas do Instagram, mostradas pelo leitor oficial do Instagram. Os direitos pertencem a cada autor.</footer>
 <script>
 /* Carta do Arthur: muda aqui os números ao longo da época. */
-const CARTA=[["VEL",80],["REM",78],["PAS",82],["DRI",88],["DEF",60],["FÍS",70]];
+const CARTA=[["VEL",90],["REM",86],["PAS",85],["DRI",92],["DEF",72],["FÍS",85]];
 (()=>{const dl=document.getElementById('stats');CARTA.forEach(([k,v])=>{const d=document.createElement('div');const t=document.createElement('dt');t.textContent=k;const n=document.createElement('dd');n.textContent=v;d.append(n,t);dl.appendChild(d)});
 document.getElementById('ovr').textContent=Math.round(CARTA.reduce((a,[,v])=>a+v,0)/CARTA.length);
 let st=0;try{st=Object.values(JSON.parse(localStorage.getItem('craques-v1')||'{}')).reduce((a,b)=>a+b,0)}catch(e){}
