@@ -29,6 +29,10 @@ img { max-width: 100%; }
 .logo { font: 400 18px var(--display); color: var(--gold); white-space: nowrap; background: none; border: 0; padding: 4px 0; }
 .tabs { display: flex; gap: 6px; overflow-x: auto; flex: 1; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
+.tabs { cursor: grab; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
+.tabs.drag { cursor: grabbing; user-select: none; }
+.tarrow { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--gold); background: var(--card); color: var(--gold); font: 800 20px/1 var(--cond); display: inline-grid; place-items: center; cursor: pointer; padding: 0; }
+.tarrow:hover { background: var(--gold); color: var(--gold-ink); }
 .tab { flex: none; border: 2px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 5px 13px; font: 800 16px var(--cond); text-transform: uppercase; letter-spacing: .03em; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
 .tab[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
 .tab .n { font-family: var(--display); font-size: 13px; }
@@ -215,7 +219,9 @@ footer a { color: var(--muted); }
 <body>
 <div class="bar"><div class="wrap">
   <button class="logo" type="button" data-go="home">⚽ Craques</button>
+  <button class="tarrow" id="tabPrev" type="button" aria-label="Ver craques anteriores">‹</button>
   <nav class="tabs" id="tabs" aria-label="Craques"><a class="tab tab-arthur" href="arthur/"><span class="n">31</span>Arthur</a></nav>
+  <button class="tarrow" id="tabNext" type="button" aria-label="Ver mais craques">›</button>
   <button class="stars" id="starBtn" type="button" title="Estrelas ganhas a treinar. Toca para recomeçar." aria-expanded="false" aria-controls="resetPanel"><span id="starTotal">⭐ 0</span><span class="rs" aria-hidden="true">↺</span><span class="sr">Recomeçar estrelas</span></button>
 </div>
 <div class="rpanel" id="resetPanel" role="group" aria-labelledby="resetQ" hidden>
@@ -569,6 +575,52 @@ const PLAYERS = [
         videos: [
           { yt: "UDJuO8G6HiM", t: "Aprende a pedalada do Robinho (português)", f: "Canal DPSA" },
           { yt: "mOTljAyughE", t: "Como fazer a pedalada do Robinho", f: "Sports and Fitness" }
+        ] }
+    }
+  ]
+},
+{
+  id: "avancado", nome: "Avançado", num: 9, pc: "#0f766e", pais: "Futebol 7 · 3-1-2", poder: "Receber, rodar e atacar",
+  about: "No 3-1-2 jogam dois avançados lá na frente. O teu trabalho é vir buscar a bola ao meio, protegê-la do defesa, rodar e atacar a baliza com força. Se um dos avançados vem buscar a bola, o outro corre para as costas da defesa.",
+  thumbs: ["am7Pbi-BPtw", "id1C6MLD_-A"],
+  coragem: "O avançado não tem medo do encosto do defesa. Põe o corpo, segura a bola, roda e vai para a baliza. Se perderes a bola, pressiona logo para a recuperar!",
+  missoes: [
+    { id: "rodar", emo: "🔄", titulo: "Receber de costas e rodar", segredo: "Foge do defesa, volta para receber de lado e roda para a baliza.",
+      porque: "Se receberes de frente para a tua baliza, o defesa fica colado a ti. Se primeiro fugires e depois voltares, e receberes com o corpo de lado, já ficas meio virado: um toque e estás de frente para a baliza.",
+      ver: [
+        { yt: "am7Pbi-BPtw", t: "Vir receber, rodar e rematar", f: "NyowoSkillz", o: ["Repara no movimento antes de a bola chegar.", "O primeiro toque já é para rodar."] },
+        { yt: "EzJjP3neEyc", t: "Avançado de costas para a baliza", f: "TOCA Football", o: ["Vê como abre o corpo para ver o defesa e a baliza."] },
+        { yt: "yUUIQ_jLHFk", t: "Abrir a anca para receber", f: "Elite Soccer School", o: ["Corpo de lado, não de costas."] }
+      ],
+      treino: { passos: ["O pai passa a bola. Tu foges 2 passos e voltas a correr para receber.", "Recebe com o corpo de lado e o pé de trás.", "Roda com o primeiro toque e conduz até um cone.", "Agora com o pai nas tuas costas: roda para o lado onde ele não está."],
+        texto: "Foge, volta, recebe de lado, roda e remata.", meta: "10 rodagens de cada lado",
+        videos: [
+          { yt: "SxTqiyTgJpg", t: "Rodar de costas para a baliza", f: "Football DNA" },
+          { yt: "a8eB165cjCw", t: "Exercício para aprender a rodar (espanhol)", f: "Fútbol 3M" }
+        ] }
+    },
+    { id: "proteger", emo: "🛡️", titulo: "Proteger e segurar a bola", segredo: "Corpo baixo, braço a sentir o defesa, bola no pé mais longe dele.",
+      porque: "Quando o defesa encosta, quem está mais baixo e mais forte nos apoios ganha. A bola fica longe do defesa e tu esperas pelo colega ou rodas quando ele se mexer.",
+      ver: [
+        { yt: "aaYq9V7AFLg", t: "Dicas para receber e finalizar de costas", f: "Dan Holman", o: ["Vê onde ele põe a bola: no pé mais longe do defesa."] },
+        { yt: "8DEKgTPmGZM", t: "Aprende a jogar de costas (português)", f: "Ah Batida!", o: ["Repara nos braços e no corpo baixo."] }
+      ],
+      treino: { passos: ["O pai encosta nas tuas costas, devagar.", "Segura a bola 10 segundos sem a perder.", "Depois o pai empurra mais (sem faltas!).", "Ao sinal, roda e remata."],
+        texto: "Duelo dos 10 segundos: segura a bola contra o pai.", meta: "3 rondas, cada vez com mais força",
+        videos: [
+          { yt: "eVHFo0EYKOk", t: "Receber e proteger de costas", f: "Football DNA" }
+        ] }
+    },
+    { id: "atacar", emo: "⚡", titulo: "Atacar com força", segredo: "Depois de rodar, acelera e vai direto à baliza.",
+      porque: "Um avançado agressivo obriga o defesa a recuar. Se fores direto à baliza, com força e velocidade, o defesa tem medo de fazer falta e tu ganhas espaço para rematar. E na dupla de avançados, um vem e o outro vai.",
+      ver: [
+        { yt: "id1C6MLD_-A", t: "Osimhen contra os defesas", f: "AURA BALLERS · só jogadas", o: ["Vê como ele vai para cima dos defesas sem medo.", "Repara que remata logo que tem espaço."] },
+        { yt: "8DAwQnMesxA", t: "Movimentação para avançados (português)", f: "Tiago Mess", o: ["Quando um avançado vem, o outro vai para a frente."] }
+      ],
+      treino: { passos: ["1 contra 1 com o pai: recebes de costas, rodas e atacas a baliza.", "Tens 5 segundos para rematar depois de rodar.", "Remata cedo: não esperes pela baliza vazia.", "Se perderes a bola, pressiona logo 3 segundos para a recuperar."],
+        texto: "1 contra 1 de costas: rodar, acelerar e rematar em 5 segundos.", meta: "Marca 5 golos",
+        videos: [
+          { yt: "6V6CRiKnzUQ", t: "1 contra 1 de costas: passar o defesa e marcar", f: "RAIN Soccer Training" }
         ] }
     }
   ]
@@ -947,6 +999,37 @@ PLAYERS.forEach(p => {
   if (p.id === "mbappe") { k.style.setProperty("--a", "#1b3a9e"); k.style.setProperty("--b", "#0b1e5b"); k.style.borderBottom = "6px solid #e4472f"; }
   k.append(el("span", "num", p.num), el("b", null, p.nome), el("small", null, p.poder)); picks.appendChild(k);
 });
+/* barra de craques: roda sozinha, setas, roda do rato e arrastar */
+(() => {
+  const bar = $("#tabs"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dir = 1, pausedUntil = 0, hover = false, pos = 0;
+  const pause = ms => { pausedUntil = Date.now() + ms; };
+  $("#tabPrev").addEventListener("click", () => { pause(6000); bar.scrollBy({ left: -240, behavior: "smooth" }); });
+  $("#tabNext").addEventListener("click", () => { pause(6000); bar.scrollBy({ left: 240, behavior: "smooth" }); });
+  bar.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); bar.scrollLeft += e.deltaY; }
+    pause(6000);
+  }, { passive: false });
+  let sx = 0, sl = 0, down = false, moved = false;
+  bar.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") { pause(8000); return; } down = true; moved = false; sx = e.clientX; sl = bar.scrollLeft; });
+  addEventListener("pointermove", e => { if (!down) return; const d = e.clientX - sx; if (Math.abs(d) > 5) { moved = true; bar.classList.add("drag"); } bar.scrollLeft = sl - d; });
+  addEventListener("pointerup", () => { if (down) { down = false; bar.classList.remove("drag"); pause(6000); } });
+  bar.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  bar.addEventListener("pointerenter", () => { hover = true; });
+  bar.addEventListener("pointerleave", () => { hover = false; });
+  bar.addEventListener("focusin", () => pause(8000));
+  if (still) return;
+  pos = bar.scrollLeft;
+  setInterval(() => {
+    const max = bar.scrollWidth - bar.clientWidth;
+    if (max <= 2 || hover || down || Date.now() < pausedUntil) { pos = bar.scrollLeft; return; }
+    pos += dir * 0.6;
+    if (pos >= max) { pos = max; dir = -1; pause(1500); }
+    if (pos <= 0) { pos = 0; dir = 1; pause(1500); }
+    bar.scrollLeft = pos;
+  }, 30);
+})();
+
 /* cor de destaque legível em fundo escuro (o azul do Mbappé é muito escuro) */
 const accent = p => p.id === "mbappe" ? "#3d6bff" : p.pc;
 
