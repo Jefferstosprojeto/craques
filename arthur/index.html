@@ -91,6 +91,71 @@ li .t{font-size:14px;overflow-wrap:anywhere}
 li .w{font-size:12px;color:var(--muted)}
 li input{margin-top:3px}
 footer{max-width:1200px;margin:10px auto 30px;padding:0 16px;color:var(--muted);font-size:13px}
+
+/* treino de velocidade */
+.vel{margin-top:34px}
+.vel .lead{font-size:17px;font-weight:600;max-width:70ch;margin:8px 0 0}
+.need{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.need li{display:block;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font:700 15px var(--body);cursor:default}
+.need li:hover{background:var(--panel)}
+.rules{margin:16px 0 0;background:repeating-linear-gradient(-45deg,#2a0f08 0 18px,#33130a 18px 36px);border:3px solid #ff5a3c;border-radius:14px;padding:14px 18px}
+.rules h3{margin:0 0 6px;font:400 20px var(--display);color:var(--gold)}
+.rules ul{margin:0;padding-left:20px;display:grid;gap:4px;font-weight:600;list-style:disc}
+.rules li{display:list-item;padding:0;border:0;cursor:default}
+.rules li:hover{background:none}
+.blocks{display:grid;gap:14px;margin-top:18px}
+.blk{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.blk.done{border-color:var(--gold)}
+.blk>header{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 16px 6px;max-width:none;margin:0}
+.blk .num{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--vit);box-shadow:0 4px 0 rgba(0,0,0,.35);transform:rotate(-4deg)}
+.blk h3{margin:0;font:400 clamp(20px,3.6vw,26px)/1.1 var(--display)}
+.blk .min{font:800 15px var(--cond);text-transform:uppercase;color:var(--muted)}
+.blk .tick{display:flex;align-items:center;gap:6px;font:800 16px var(--cond);text-transform:uppercase;color:var(--gold);cursor:pointer;white-space:nowrap}
+.blk .tick input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+.blk .body{padding:4px 16px 16px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.blk ol.steps{list-style:decimal;max-height:none;overflow:visible;margin:0;padding-left:22px;display:grid;gap:6px;font-weight:600}
+.blk ol.steps li{display:list-item;padding:0;border:0;cursor:default;font-size:16px}
+.blk ol.steps li:hover{background:none}
+.blk .reps{margin:10px 0 0;background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:8px 12px;font:800 17px var(--cond);text-transform:uppercase}
+.blk .tip{margin:8px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+.yv{display:grid;gap:10px}
+.yt{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;border:2px solid #000}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.yt button{position:absolute;inset:0;border:0;background:rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
+.yt button i{width:58px;height:58px;border-radius:50%;background:#ff5a3c;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.45)}
+.yt button i::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.yv small{display:block;color:var(--muted);font-size:13px;margin-top:-4px}
+.yv small a{color:var(--muted)}
+.tests{margin-top:22px;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:16px}
+.tests h3{margin:0;font:400 24px var(--display);color:var(--gold)}
+.tests p{margin:6px 0 0;color:var(--muted);font-weight:600}
+.tsel{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tsel button{border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:6px 14px;font:800 16px var(--cond);text-transform:uppercase;cursor:pointer}
+.tsel button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.clock{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.clock output{font:400 clamp(44px,9vw,72px)/1 var(--display);font-variant-numeric:tabular-nums;min-width:4.2ch}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{border:0;border-radius:12px;padding:12px 18px;font:400 18px var(--display);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.cbtns .go{background:#3ddc84;color:#04210f}
+.cbtns .stop{background:#ff5a3c;color:#fff}
+.cbtns .save{background:var(--gold);color:var(--gold-ink)}
+.cbtns .clr{background:var(--bg2);color:var(--muted);box-shadow:none;border:2px solid var(--line);font:800 16px var(--cond);text-transform:uppercase}
+.cbtns button:disabled{opacity:.4;cursor:default}
+.recs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.rec{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.rec b{display:block;font:800 16px var(--cond);text-transform:uppercase}
+.rec .best{font:400 24px var(--display);color:var(--gold)}
+.rec small{display:block;color:var(--muted);font-size:13px}
+.rest{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.rest span{font:800 16px var(--cond);text-transform:uppercase;color:var(--muted)}
+.rest button{border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:6px 14px;font:800 16px var(--cond);text-transform:uppercase;cursor:pointer}
+.rest output{font:400 22px var(--display);color:var(--gold);min-width:3ch}
+.finish{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:linear-gradient(135deg,#3ddc84,#0f8a4a);color:#04210f;border-radius:16px;padding:16px 18px}
+.finish button{border:0;border-radius:12px;background:#04210f;color:#3ddc84;font:400 19px var(--display);padding:12px 16px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.finish p{margin:0;font-weight:800;font-size:17px}
+.vtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) scale(.8);background:var(--gold);color:var(--gold-ink);font:400 19px var(--display);padding:12px 20px;border-radius:14px;box-shadow:0 8px 0 rgba(0,0,0,.4);z-index:100;opacity:0;transition:all .25s;text-align:center;max-width:92vw;pointer-events:none}
+.vtoast.show{opacity:1;transform:translateX(-50%) scale(1)}
+@media (max-width:820px){.blk .body{grid-template-columns:1fr}.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.blk>header{grid-template-columns:auto 1fr}.blk .tick{grid-column:1/-1}.clock{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -99,6 +164,7 @@ footer{max-width:1200px;margin:10px auto 30px;padding:0 16px;color:var(--muted);
   <nav class="topnav" aria-label="Secções">
     <a href="../">Escola de Craques</a>
     <a href="./" aria-current="page">31 Arthur</a>
+    <a href="#velocidade">⚡ Velocidade</a>
     <a href="#treinos">Treinos por tema</a>
   </nav>
 </div></div>
@@ -133,9 +199,65 @@ footer{max-width:1200px;margin:10px auto 30px;padding:0 16px;color:var(--muted);
     <span id="pStars">⭐ 0 estrelas</span>
     <span id="pSeen">👀 0 vídeos vistos</span>
     <a class="go" href="../">Treinar com os craques →</a>
+    <a href="#velocidade">⚡ Treino de velocidade ↓</a>
     <a href="#treinos">Treinos por tema ↓</a>
   </div>
 </div>
+
+<section class="wrap vel" id="velocidade" aria-labelledby="velT">
+  <div class="sechead" style="margin:0">
+    <h2 id="velT">⚡ Treino de velocidade</h2>
+  </div>
+  <p class="lead">Pés rápidos, arranques explosivos e mudanças de direção, como um avançado que deixa o defesa para trás. Cerca de 35 minutos, 2 a 3 vezes por semana, nunca em dois dias seguidos.</p>
+  <ul class="need" aria-label="Material">
+    <li>🟠 4 a 6 cones (ou garrafas, sapatos)</li>
+    <li>⚽ 1 bola</li>
+    <li>🪜 Escada no chão (ou giz / fita)</li>
+    <li>⏱️ O pai com o cronómetro</li>
+    <li>💧 Água</li>
+  </ul>
+  <div class="rules">
+    <h3>Regras de ouro da velocidade</h3>
+    <ul>
+      <li>Cada arranque é a 100%. Devagar não treina a velocidade.</li>
+      <li>Descansa entre arranques (30 a 60 segundos). A velocidade treina-se com as pernas frescas.</li>
+      <li>Poucas repetições, bem feitas. Quando começares a ficar lento, passa ao bloco seguinte.</li>
+      <li>«O chão está a escaldar»: os pés tocam no chão rápido e na ponta.</li>
+      <li>Se doer alguma coisa, para e conta ao pai.</li>
+      <li>No dia antes de um jogo, faz só a versão curta: blocos 1, 2 e 3.</li>
+    </ul>
+  </div>
+  <div class="blocks" id="blocks"></div>
+
+  <div class="tests" id="testes">
+    <h3>⏱️ Testes de velocidade</h3>
+    <p>De 2 em 2 semanas, depois do aquecimento. Escolhe o teste, o pai carrega em «Partida!» quando gritar «JÁ!» e em «Chegada» quando passares a linha. Os recordes ficam guardados neste telemóvel/computador.</p>
+    <div class="tsel" id="tsel" role="group" aria-label="Escolher teste"></div>
+    <div class="clock">
+      <output id="clk" aria-live="off">0,00</output>
+      <div class="cbtns">
+        <button type="button" class="go" id="cGo">Partida!</button>
+        <button type="button" class="stop" id="cStop" disabled>Chegada</button>
+        <button type="button" class="save" id="cSave" disabled>Guardar tempo</button>
+        <button type="button" class="clr" id="cClr">Zerar</button>
+      </div>
+    </div>
+    <div class="recs" id="recs"></div>
+    <div class="rest">
+      <span>Descanso:</span>
+      <button type="button" data-rest="30">30 s</button>
+      <button type="button" data-rest="45">45 s</button>
+      <button type="button" data-rest="60">60 s</button>
+      <output id="restOut" aria-live="polite"></output>
+    </div>
+  </div>
+
+  <div class="finish">
+    <button type="button" id="velDone">✅ Fiz o treino de velocidade! +1 ⭐</button>
+    <p id="velCount">Ainda não fizeste nenhum treino de velocidade.</p>
+  </div>
+</section>
+<div class="vtoast" id="vtoast" role="status" aria-live="polite"></div>
 
 <div class="wrap sechead" id="treinos">
   <h2>Treinos por tema</h2>
@@ -200,6 +322,110 @@ $('mark').onclick=()=>{const d=view[cur];if(d)toggle(d)};
 $('q').oninput=()=>{cur=0;list();play()};$('hide').onchange=()=>{cur=0;list();play()};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 render();
+</script>
+<script>
+/* ===== Treino de velocidade do Arthur ===== */
+(()=>{
+const BLOCOS=[
+ {id:"aquec",emo:"🔥",t:"Aquecimento",min:"6 min",
+  passos:["2 voltas de corrida leve ao campo (ou 2 minutos).","Skipping baixo: passinhos rápidos na ponta dos pés, 15 metros.","Joelhos altos: 15 metros.","Calcanhares ao rabo: 15 metros.","Passos laterais (para um lado e para o outro): 15 metros.","2 acelerações suaves: começa a andar e acaba a correr quase a fundo."],
+  reps:"Tudo seguido · 6 minutos",tip:"O aquecimento evita lesões. Nunca saltes este bloco.",
+  vids:[["e3MmoGuPapE","Aquecimento dinâmico para o futebol","AD Football Training Videos"]]},
+ {id:"pes",emo:"🪜",t:"Pés rápidos",min:"7 min",
+  passos:["Desenha uma escada no chão com giz ou fita (8 quadrados), ou usa uma escada de agilidade.","Um pé em cada quadrado, o mais rápido possível.","Dois pés em cada quadrado.","De lado: dois pés em cada quadrado (faz para os dois lados).","Dentro-dentro-fora-fora: os dois pés entram no quadrado e saem para os lados.","No fim de cada passagem, sai a sprintar 5 metros."],
+  reps:"Cada exercício 2 vezes · descanso 20 s",tip:"Olhos para a frente, não para os pés. Braços a ajudar.",
+  vids:[["hlJW5q8s2z0","Escada de agilidade para jovens jogadores","KS Performance"],["d01bxcf-VhQ","5 exercícios para pés rápidos (sem escada)","Prolific Soccer"]]},
+ {id:"reacao",emo:"🚦",t:"Reação e arranque",min:"7 min",
+  passos:["O pai dá o sinal (palmas, apito ou «JÁ!») e o Arthur arranca 10 metros a fundo.","Muda a posição de partida: de pé, de costas, sentado, deitado de barriga, ajoelhado.","Jogo das cores: 2 cones de cores diferentes, um de cada lado. O pai grita uma cor e o Arthur corre para esse cone.","Partida «à avançado»: o pai rola a bola para a frente e o Arthur tem de chegar primeiro."],
+  reps:"6 a 8 arranques · descanso 30 a 45 s",tip:"Os primeiros 3 passos são curtos e muito rápidos, com o corpo inclinado para a frente.",
+  vids:[["Itq-2oF3WgQ","3 jogos de velocidade para fazer a dois","360Player"],["6Woy7aL4euE","10 exercícios de velocidade e agilidade para jovens","West Loop Soccer Club"]]},
+ {id:"direcao",emo:"↔️",t:"Mudanças de direção",min:"7 min",
+  passos:["5-10-5: 3 cones em linha, a 5 passos uns dos outros. Começa no do meio, corre para um lado, toca na linha, corre 10 passos para o outro lado, toca e volta ao meio.","Zigue-zague: 4 cones em zigue-zague, corre de cone em cone o mais rápido possível.","Semáforo: o pai grita «verde» (corres), «vermelho» (travas em 2 passos) ou «amarelo» (andas)."],
+  reps:"4 vezes cada (começa 2 para cada lado) · descanso 30 s",tip:"Para travar e mudar de direção: corpo baixo, joelhos dobrados e passos curtos antes do cone.",
+  vids:[["z-wV9O8y-a0","Como fazer o teste 5-10-5","SKLZ"],["6Ds4uF10rR4","Travar e rodar: exercícios de mudança de direção","Coach Thomas Vlaminck"]]},
+ {id:"bola",emo:"⚽",t:"Velocidade com bola",min:"6 min",
+  passos:["Condução rápida 15 metros com o pé direito, corte, e volta com o pé esquerdo (é ambidestro!).","Finta à Vini junto a um cone e sprint 5 metros com a bola.","Corrida de condução contra o pai (ou contra o cronómetro) entre 2 cones."],
+  reps:"4 de cada · descanso 30 s",tip:"Toques grandes quando há espaço, toques curtos perto dos cones.",
+  vids:[["oHBvVuRpfAA","5 exercícios de drible em velocidade","7mlc"],["wvFyTDkOKzc","Corrida de drible divertida","Coach Thomas Vlaminck"]]},
+ {id:"final",emo:"🏁",t:"Jogo final e retorno à calma",min:"4 min",
+  passos:["Apanhada: o pai tenta apanhar o Arthur num quadrado de cones (1 minuto, depois trocam).","Caminhar devagar 1 minuto para respirar.","Alongar 20 segundos cada: gémeos, frente da coxa, trás da coxa."],
+  reps:"Acaba sempre a sorrir 😄",tip:"Bebe água e conta ao pai qual foi o exercício mais difícil.",vids:[]}
+];
+const TESTES=[["s10","Sprint 10 m"],["s20","Sprint 20 m"],["ag","5-10-5"],["zz","Zigue-zague com bola"]];
+const KEY="arthur-velocidade-v1";
+const st=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}})();
+st.recs=st.recs||{};st.ticks=st.ticks||{};st.done=st.done||0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const toast=m=>{const t=document.getElementById("vtoast");t.textContent=m;t.classList.add("show");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("show"),2400)};
+
+/* blocos */
+const box=document.getElementById("blocks");
+BLOCOS.forEach((b,i)=>{
+  const a=E("article","blk");a.id="v-"+b.id;
+  const h=E("header");const tt=E("div");tt.append(E("span","min","Bloco "+(i+1)+" · "+b.min),E("h3",null,b.t));
+  const lb=E("label","tick");const cb=E("input");cb.type="checkbox";cb.checked=!!st.ticks[b.id];
+  const sync=()=>a.classList.toggle("done",cb.checked);sync();
+  cb.onchange=()=>{st.ticks[b.id]=cb.checked;save();sync()};
+  lb.append(cb,document.createTextNode("Feito"));
+  h.append(E("span","num",b.emo),tt,lb);
+  const bd=E("div","body");const L=E("div");
+  const ol=E("ol","steps");b.passos.forEach(p=>ol.appendChild(E("li",null,p)));
+  L.append(ol,E("p","reps","🎯 "+b.reps),E("p","tip","💡 "+b.tip));
+  const R=E("div","yv");
+  b.vids.forEach(([id,t,f])=>{
+    const y=E("div","yt");const im=E("img");im.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";im.alt="";im.loading="lazy";
+    const pb=E("button");pb.type="button";pb.setAttribute("aria-label","Ver vídeo: "+t);pb.appendChild(E("i"));
+    pb.onclick=()=>{const f2=E("iframe");f2.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";f2.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f2.allowFullscreen=true;f2.title=t;y.replaceChildren(f2)};
+    y.append(im,pb);
+    const sm=E("small");sm.append(document.createTextNode(t+" · "+f+" · "));const ln=E("a",null,"YouTube");ln.href="https://www.youtube.com/watch?v="+id;ln.target="_blank";ln.rel="noopener";sm.appendChild(ln);
+    R.append(y,sm);
+  });
+  bd.append(L,R);a.append(h,bd);box.appendChild(a);
+});
+
+/* cronómetro e recordes */
+let cur=TESTES[0][0],t0=0,raf=0,last=null;
+const clk=document.getElementById("clk"),bGo=document.getElementById("cGo"),bStop=document.getElementById("cStop"),bSave=document.getElementById("cSave");
+const fmt=s=>s.toFixed(2).replace(".",",");
+const sel=document.getElementById("tsel");
+TESTES.forEach(([k,n])=>{const b=E("button",null,n);b.type="button";b.dataset.k=k;b.onclick=()=>{cur=k;paint()};sel.appendChild(b)});
+function tick(){clk.textContent=fmt((performance.now()-t0)/1000);raf=requestAnimationFrame(tick)}
+bGo.onclick=()=>{t0=performance.now();last=null;cancelAnimationFrame(raf);tick();bGo.disabled=true;bStop.disabled=false;bSave.disabled=true;bStop.focus()};
+bStop.onclick=()=>{cancelAnimationFrame(raf);last=(performance.now()-t0)/1000;clk.textContent=fmt(last);bGo.disabled=false;bStop.disabled=true;bSave.disabled=false};
+bSave.onclick=()=>{if(last==null)return;const L=st.recs[cur]=st.recs[cur]||[];const prev=L.length?Math.min(...L.map(r=>r[1])):Infinity;
+  L.push([new Date().toISOString().slice(0,10),Math.round(last*100)/100]);if(L.length>20)L.shift();save();bSave.disabled=true;
+  toast(last<prev?"NOVO RECORDE! "+fmt(last)+" s 🚀":"Tempo guardado: "+fmt(last)+" s ⏱️");last=null;paint()};
+document.getElementById("cClr").onclick=()=>{cancelAnimationFrame(raf);last=null;clk.textContent="0,00";bGo.disabled=false;bStop.disabled=true;bSave.disabled=true};
+function paint(){
+  sel.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur));
+  const R=document.getElementById("recs");R.replaceChildren();
+  TESTES.forEach(([k,n])=>{const L=st.recs[k]||[];const d=E("div","rec");d.appendChild(E("b",null,n));
+    if(L.length){const best=L.reduce((a,r)=>r[1]<a[1]?r:a);const first=L[0][1];
+      d.append(E("span","best",fmt(best[1])+" s"),E("small",null,"Recorde a "+best[0].split("-").reverse().join("/")),E("small",null,"Último: "+fmt(L[L.length-1][1])+" s"+(L.length>1&&best[1]<first?" · melhorou "+fmt(first-best[1])+" s":"")))}
+    else d.append(E("span","best","—"),E("small",null,"Ainda sem tempo"));
+    R.appendChild(d)});
+}
+paint();
+
+/* descanso */
+let rt=0;const ro=document.getElementById("restOut");
+const beep=()=>{try{const A=new (window.AudioContext||window.webkitAudioContext)();const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.25,A.currentTime);o.start();o.stop(A.currentTime+.5)}catch(e){}};
+document.querySelectorAll("[data-rest]").forEach(b=>b.onclick=()=>{clearInterval(rt);let n=+b.dataset.rest;ro.textContent=n+" s";
+  rt=setInterval(()=>{n--;if(n<=0){clearInterval(rt);ro.textContent="Bora! 🚀";beep();if(navigator.vibrate)navigator.vibrate(300)}else ro.textContent=n+" s"},1000)});
+
+/* treino feito: conta e dá 1 estrela na Escola de Craques */
+const vc=document.getElementById("velCount");
+const showCount=()=>{vc.textContent=st.done?("Treinos de velocidade feitos: "+st.done+(st.last?" · último a "+st.last.split("-").reverse().join("/"):"")):"Ainda não fizeste nenhum treino de velocidade."};
+showCount();
+document.getElementById("velDone").onclick=()=>{
+  st.done++;st.last=new Date().toISOString().slice(0,10);st.ticks={};save();
+  document.querySelectorAll(".blk .tick input").forEach(c=>{c.checked=false;c.dispatchEvent(new Event("change"))});
+  try{const p=JSON.parse(localStorage.getItem("craques-v1")||"{}");p["arthur:velocidade"]=(p["arthur:velocidade"]||0)+1;localStorage.setItem("craques-v1",JSON.stringify(p));
+    const tot=Object.values(p).reduce((a,b)=>a+b,0);document.getElementById("pStars").textContent="⭐ "+tot+(tot===1?" estrela":" estrelas")+" na Escola"}catch(e){}
+  showCount();toast(["Rápido como o Vini! ⭐","Ninguém te apanha! ⭐","Pés a escaldar! ⭐","Mais rápido do que ontem! ⭐"][Math.floor(Math.random()*4)]);
+};
+})();
 </script>
 </body>
 </html>
